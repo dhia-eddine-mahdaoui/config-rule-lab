@@ -1,0 +1,21 @@
+{
+  "source": "https://www.raspberrypi.com/products/m2-hat-plus/",
+  "rules": "Compact excludes M.2 2242. Standard fits both sizes. All prices, inventory and finishes are examples.",
+  "quote": {
+    "Alternatives shown": 2,
+    "Parts": 6,
+    "Best quote": "C$272.38",
+    "Order size": 4
+  },
+  "stress_test": {
+    "theoretical_space": 1679616,
+    "solutions_requested": 12,
+    "elapsed_seconds": 0.956,
+    "metrics": {
+      "Alternatives shown": 12,
+      "Parts": 48,
+      "Best quote": "C$8.00",
+      "Order size": 1
+    }
+  }
+}

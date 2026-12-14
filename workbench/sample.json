@@ -1,0 +1,54 @@
+{
+  "parts": [
+    {
+      "sku": "Compact",
+      "group": "Adapter",
+      "stock": 32,
+      "cents": 1500,
+      "excludes": [
+        "M.2 2242"
+      ]
+    },
+    {
+      "sku": "Standard",
+      "group": "Adapter",
+      "stock": 15,
+      "cents": 1900
+    },
+    {
+      "sku": "M.2 2230",
+      "group": "Drive",
+      "stock": 22,
+      "cents": 4900
+    },
+    {
+      "sku": "M.2 2242",
+      "group": "Drive",
+      "stock": 46,
+      "cents": 4200
+    },
+    {
+      "sku": "Silver",
+      "group": "Finish",
+      "stock": 42,
+      "cents": 0
+    },
+    {
+      "sku": "Graphite",
+      "group": "Finish",
+      "stock": 14,
+      "cents": 300
+    }
+  ],
+  "selected": {
+    "Adapter": "Compact",
+    "Drive": "M.2 2242",
+    "Finish": "Graphite"
+  },
+  "quantity": 4,
+  "locked": [
+    "Drive"
+  ],
+  "tax_bps": 1200,
+  "discount_bps": 500
+}
