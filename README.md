@@ -55,31 +55,3 @@ To use MCP over stdio set the working directory to workbench, use the virtual en
 ## Deployment boundaries
 
 Run this as a private local service. Expose only the loopback endpoint and use a trusted SSH tunnel for remote access. Do not put shared credentials on a public listener. Keep real identity data, financial records, keys, uploaded media, runtime databases and model weights out of version control. The worker stores original inputs and review notes. Use fictional records for demonstrations. The MCP process reads the same workspace as the API and must be run under a trusted OS account.
-
-## Verification record
-
-```json
-{
-  "source": "https://www.raspberrypi.com/products/m2-hat-plus/",
-  "rules": "Compact excludes M.2 2242. Standard fits both sizes. All prices, inventory and finishes are examples.",
-  "quote": {
-    "Alternatives shown": 2,
-    "Parts": 6,
-    "Best quote": "C$272.38",
-    "Order size": 4
-  },
-  "stress_test": {
-    "theoretical_space": 1679616,
-    "solutions_requested": 12,
-    "elapsed_seconds": 0.956,
-    "metrics": {
-      "Alternatives shown": 12,
-      "Parts": 48,
-      "Best quote": "C$8.00",
-      "Order size": 1
-    }
-  }
-}
-```
-
-Independent work sample by Dhia Eddine Mahdaoui. No access to an employer’s internal systems.
