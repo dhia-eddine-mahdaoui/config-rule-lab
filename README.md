@@ -8,6 +8,10 @@ Sales staff select components and quantities, lock requirements and compare avai
 
 [Mobile view](workbench/docs/mobile.png) · [Integration results](workbench/docs/verification.json) · [Example input](workbench/sample.json) · [Workflow tests](workbench/test_flow.py)
 
+## Revisit issued quotes
+
+Choose **Review issued quotes** and load the [catalogue pair and quote book](workbench/reprice.json). The original solver rechecks each order, first preserving locked groups and then minimising substitutions and cost. A changed group structure or a retired option goes to engineering. Review and approve the batch before downloading a revised PDF for any feasible order. Original inputs remain unchanged. Stock is evaluated independently per quote. Submit the same batch to POST /api/reprice to resume its review, or use check_reprice over MCP for an unsaved analysis.
+
 ## Start locally
 
 Use Python 3.12 on Linux. The API and worker share a local SQLite database. Use a fresh, private workspace for each installation.

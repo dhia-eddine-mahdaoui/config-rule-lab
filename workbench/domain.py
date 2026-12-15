@@ -16,7 +16,7 @@ def integer(x, limit=10**9):
     return x
 
 
-def solve(d):
+def solve(d, limit=12):
     items = d["parts"]
     selections = d["selected"]
     locked = d.get("locked", [])
@@ -71,7 +71,7 @@ def solve(d):
     rows = []
     discount = integer(d.get("discount_bps", 0), 10000)
     tax = integer(d.get("tax_bps", 0), 10000)
-    for _ in range(12):
+    for _ in range(limit):
         state = solver.solve(model)
         if state == cp_model.INFEASIBLE:
             break

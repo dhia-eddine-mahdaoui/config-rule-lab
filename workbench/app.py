@@ -126,12 +126,18 @@ def home():
 
 @api.get("/api/jobs")
 def jobs(role=Depends(user)):
-    return {"jobs": store.listing(), "role": role, "name": NAME, "sample": SAMPLE}
+    return {
+        "jobs": store.listing(),
+        "role": role,
+        "name": NAME,
+        "sample": SAMPLE,
+        "reprice": json.loads((BASE / "reprice.json").read_text()),
+    }
 
 
 @api.post("/api/jobs", status_code=202)
 def submit(data: dict, role=Depends(reviewer)):
-    return {"id": store.submit(data, role)}
+    return {"id": store.submit(data, role, deduplicate="reprice" in data)}
 
 
 @api.post("/api/uploads", status_code=202)
@@ -247,6 +253,33 @@ def export(key: str):
     )
 
 
+import reprice
+
+
+@api.post("/api/reprice", status_code=202)
+def submit_analysis(data: dict, role=Depends(reviewer)):
+    return {"id": store.submit({"reprice": data}, role, deduplicate=True)}
+
+
+@api.get("/api/reprice/{key}/proposal/{index}")
+def download(key: str, index: int):
+    saved = store.read(key)
+    if (
+        saved["state"] != "approved"
+        or saved["result"].get("mode") != "reprice"
+        or not 0 <= index < len(saved["result"]["rows"])
+    ):
+        raise HTTPException(409)
+    row = saved["result"]["rows"][index]
+    if not row.get("lines"):
+        raise HTTPException(409)
+    return Response(
+        reprice.document(row),
+        media_type="application/pdf",
+        headers={"Content-Disposition": "attachment; filename=proposal.pdf"},
+    )
+
+
 api.mount("/static", StaticFiles(directory=BASE / "web"))
 
 
@@ -291,6 +324,13 @@ def mcp():
         return comparison(current, previous)
 
     server.tool()(inspect_data)
+
+    @server.tool()
+    def reprice_example() -> dict:
+        """Get the analysis input for this workspace."""
+        return json.loads((BASE / "reprice.json").read_text())
+
+    server.tool(name="check_reprice")(reprice.analyse)
     server.run()
 
 

@@ -1,0 +1,138 @@
+{
+  "issued": {
+    "revision": "R18",
+    "parts": [
+      {
+        "group": "Layout",
+        "sku": "Tour",
+        "cents": 600000,
+        "stock": 30
+      },
+      {
+        "group": "Layout",
+        "sku": "City",
+        "cents": 500000,
+        "stock": 30
+      },
+      {
+        "group": "Entry",
+        "sku": "Ramp",
+        "cents": 75000,
+        "stock": 30
+      },
+      {
+        "group": "Entry",
+        "sku": "Steps",
+        "cents": 18000,
+        "stock": 30
+      },
+      {
+        "group": "Trim",
+        "sku": "Oak",
+        "cents": 5000,
+        "stock": 30
+      },
+      {
+        "group": "Trim",
+        "sku": "Ash",
+        "cents": 4000,
+        "stock": 30
+      }
+    ]
+  },
+  "proposed": {
+    "revision": "R19",
+    "parts": [
+      {
+        "group": "Layout",
+        "sku": "Tour",
+        "cents": 600000,
+        "stock": 30,
+        "excludes": [
+          "Ramp"
+        ]
+      },
+      {
+        "group": "Layout",
+        "sku": "City",
+        "cents": 500000,
+        "stock": 30
+      },
+      {
+        "group": "Entry",
+        "sku": "Ramp",
+        "cents": 75000,
+        "stock": 30
+      },
+      {
+        "group": "Entry",
+        "sku": "Steps",
+        "cents": 18000,
+        "stock": 30
+      },
+      {
+        "group": "Trim",
+        "sku": "Oak",
+        "cents": 8900,
+        "stock": 30
+      },
+      {
+        "group": "Trim",
+        "sku": "Ash",
+        "cents": 4000,
+        "stock": 30
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "number": "RV-2400",
+      "quantity": 1,
+      "selected": {
+        "Layout": "City",
+        "Entry": "Steps",
+        "Trim": "Ash"
+      },
+      "locked": [
+        "Entry"
+      ]
+    },
+    {
+      "number": "RV-2401",
+      "quantity": 2,
+      "selected": {
+        "Layout": "City",
+        "Entry": "Steps",
+        "Trim": "Oak"
+      },
+      "locked": [
+        "Entry"
+      ]
+    },
+    {
+      "number": "RV-2402",
+      "quantity": 3,
+      "selected": {
+        "Layout": "Tour",
+        "Entry": "Ramp",
+        "Trim": "Ash"
+      },
+      "locked": [
+        "Entry"
+      ]
+    },
+    {
+      "number": "RV-2403",
+      "quantity": 4,
+      "selected": {
+        "Layout": "Tour",
+        "Entry": "Ramp",
+        "Trim": "Oak"
+      },
+      "locked": [
+        "Entry",
+        "Layout"
+      ]
+    }
+  ]
+}

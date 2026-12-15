@@ -43,7 +43,7 @@ def get(db, k):
     return dict(row)
 
 
-def submit(data, who="cli", parent=None, file=None):
+def submit(data, who="cli", parent=None, file=None, deduplicate=False):
     k = secrets.token_hex(8)
     raw = json.dumps(data, sort_keys=True, allow_nan=False, ensure_ascii=False)
     if len(raw) > 10_000_000:
@@ -60,6 +60,14 @@ def submit(data, who="cli", parent=None, file=None):
                 digest.update(chunk)
                 out.write(chunk)
     with transaction() as db:
+        if deduplicate:
+            prior = db.execute(
+                "select id from runs where digest=? and state!='failed' order by rowid desc limit 1",
+                (digest.hexdigest(),),
+            ).fetchone()
+            if prior:
+                folder.rmdir()
+                return prior[0]
         if parent:
             get(db, parent)
         db.execute(
@@ -192,7 +200,13 @@ def work():
     try:
         out = ROOT / k / token
         out.mkdir()
-        result = process(source, out)
+        if "reprice" in source:
+            from reprice import run
+
+            result = run(source["reprice"], out)
+            result["mode"] = "reprice"
+        else:
+            result = process(source, out)
         ids = [str(x["id"]) for x in result["rows"]]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate row identifiers")
